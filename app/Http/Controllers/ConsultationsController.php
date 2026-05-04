@@ -58,7 +58,21 @@ class ConsultationsController extends Controller
      */
     public function edit(Consultation $consultation)
     {
-        return view('consultations.edit', compact('consultation'));
+        $dados = [
+            'padrao' => 'Padrão',
+            'retorno' => 'Retorno',
+            'cancelado' => 'Cancelado'
+        ];
+        $options = '';
+        foreach($dados as $key => $dado) {
+            if ($key == $consultation->tipos) {
+                $options .= '<option selected>' . $dado . '</option>';
+            } else {
+                $options .= '<option>' . $dado . '</option>';
+            }
+        }
+
+        return view('consultations.edit', compact('consultation', 'options'));
     }
 
     /**

@@ -25,9 +25,7 @@
         <div>
             <label for="">Informe tipo:</label>
             <select name="tipos" id="">
-                <option value="padrao">Padrão</option>
-                <option value="retorno">Retorno</option>
-                <option value="cancelado">Cancelado</option>
+                {!! $options !!}
             </select>
         </div>
         <div>
