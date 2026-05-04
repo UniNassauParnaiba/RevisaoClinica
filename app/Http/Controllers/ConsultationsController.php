@@ -42,11 +42,7 @@ class ConsultationsController extends Controller
                 ->with('success', 'Dados salvo com sucesso.');
         } catch (Exception $e) {
             return 'Houve um erro no banco de dados';
-            // return $e->getMessage();
         }
-
-        // $consultation->data_horario = $request->data_horario;
-
     }
 
     /**
@@ -62,7 +58,7 @@ class ConsultationsController extends Controller
      */
     public function edit(Consultation $consultation)
     {
-        //
+        return view('consultations.edit', compact('consultation'));
     }
 
     /**

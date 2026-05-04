@@ -22,6 +22,7 @@
             <th>id</th>
             <th>data</th>
             <th>valor</th>
+            <th>Tipo</th>
             <th>Medico</th>
             <th>paciente</th>
             <th>Acoes</th>
@@ -33,10 +34,13 @@
                     <td>{{ $consultation->id }}</td>
                     <td>{{ $consultation->data_horario }}</td>
                     <td>{{ $consultation->valor }}</td>
+                    <td>{{ $consultation->tipos }}</td>
                     <td>{{ $consultation->medico }}</td>
                     <td>{{ $consultation->paciente }}</td>
                     <td>
-                        <button>Edit</button>
+                        <a href="{{ route('consultations.edit', $consultation->id) }}">
+                            Editar
+                        </a>
                         <form action="{{ route('consultations.destroy', $consultation) }}" method="POST">
                             @method('DELETE')
                             <button>Delete</button>
