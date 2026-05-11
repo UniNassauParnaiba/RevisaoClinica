@@ -38,7 +38,7 @@
                     <td>{{ $consultation->medico }}</td>
                     <td>{{ $consultation->paciente }}</td>
                     <td>
-                        <a href="{{ route('consultations.edit', $consultation->id) }}">
+                        <a href="{{ route('consultations.edit', $consultation) }}">
                             Editar
                         </a>
                         <form action="{{ route('consultations.destroy', $consultation) }}" method="POST">

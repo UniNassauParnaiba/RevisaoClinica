@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\ConsultationsCreate;
 use App\Models\Consultation;
+use App\Services\OptionsSelectedServices;
 use Exception;
 use Illuminate\Http\Request;
 
@@ -33,10 +35,9 @@ class ConsultationsController extends Controller
     {
         //
         try {
-            $consultation = new Consultation;
-            $consultation->status = 1;
-            $consultation->fill($request->all());
-            $consultation->save();
+            
+            $consultation = ConsultationsCreate::execute($request->all());
+
             return redirect()
                 ->route('consultations.index')
                 ->with('success', 'Dados salvo com sucesso.');
@@ -58,20 +59,7 @@ class ConsultationsController extends Controller
      */
     public function edit(Consultation $consultation)
     {
-        $dados = [
-            'padrao' => 'Padrão',
-            'retorno' => 'Retorno',
-            'cancelado' => 'Cancelado'
-        ];
-        $options = '';
-        foreach($dados as $key => $dado) {
-            if ($key == $consultation->tipos) {
-                $options .= '<option selected>' . $dado . '</option>';
-            } else {
-                $options .= '<option>' . $dado . '</option>';
-            }
-        }
-
+        $options = (new OptionsSelectedServices($consultation))->_html;
         return view('consultations.edit', compact('consultation', 'options'));
     }
 
@@ -81,6 +69,18 @@ class ConsultationsController extends Controller
     public function update(Request $request, Consultation $consultation)
     {
         //
+        try {
+            $consultation->valor = $request->valor;
+            $consultation->save();
+            return redirect()
+                ->route('consultations.index')
+                ->with('success', 'Dados atualizados com sucesso.');
+        } catch(Exception $e) {
+            return redirect()
+                ->withInput()
+                ->with('success', 'Falha ao cadastrar recurso');
+            return $e->getMessage();
+        }
     }
 
     /**
@@ -88,10 +88,5 @@ class ConsultationsController extends Controller
      */
     public function destroy(Consultation $consultation)
     {
-        //
-        $consultation->delete();
-        return redirect()
-            ->route('consultations.index')
-            ->with('success', 'Deu certo excluir fulano...');
     }
 }

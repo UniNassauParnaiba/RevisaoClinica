@@ -24,7 +24,7 @@
         </div>
         <div>
             <label for="">Informe tipo:</label>
-            <select name="tipos" id="">
+            <select name="tipos" id="" value="{{ $consultation->tipos }}">
                 {!! $options !!}
             </select>
         </div>
